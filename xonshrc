@@ -1,0 +1,11 @@
+# Core Toolchain
+execx($(zoxide init xonsh), 'exec', __xonsh__.env, __xonsh__.ctx)
+execx($(starship init xonsh), 'exec', __xonsh__.env, __xonsh__.ctx)
+
+# Initialize Mise
+execx($(mise activate xonsh), 'exec', __xonsh__.env, __xonsh__.ctx)
+
+# Carapace (Strictly for interactive/human user sessions)
+if not __xonsh__.env.get('VSCODE_IPC_HOOK_CLI') and __xonsh__.env.get('TERM_PROGRAM') != 'WarpTerminal' and __xonsh__.env.get('TERM') != 'dumb':
+    __xonsh__.env['CARAPACE_BRIDGES'] = ''
+    execx($(carapace _carapace xonsh), 'exec', __xonsh__.env, __xonsh__.ctx)
