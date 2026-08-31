@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -e
+export PATH="$HOME/.local/bin:$PATH"
 
 ENV_DIR="$HOME/projects/shellenv"
 echo "[*] Scaffolding centralized environment directory at $ENV_DIR..."
@@ -12,14 +13,14 @@ cat << 'EOF' > "$ENV_DIR/bashrc"
 # Core Toolchain
 eval "$(zoxide init bash)"
 eval "$(starship init bash)"
-eval "$(zellij setup --generate-auto-start bash)"
 
 # Initialize Mise
+export PATH="$HOME/.local/bin:$PATH"
 eval "$(mise activate bash)"
 
 # Load Native Completions
 command -v podman >/dev/null && source <(podman completion bash 2>/dev/null) || true
-command -v mise >/dev/null && source <(mise completion bash 2>/dev/null) || true
+command -v mise >/dev/null && source <(mise completion bash --include-bash-completion-lib 2>/dev/null) || true
 command -v opencode >/dev/null && source <(opencode completion bash 2>/dev/null) || true
 command -v codex >/dev/null && source <(codex completion bash 2>/dev/null) || true
 
@@ -37,9 +38,9 @@ cat << 'EOF' > "$ENV_DIR/zshrc"
 # Core Toolchain
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
-eval "$(zellij setup --generate-auto-start zsh)"
 
 # Initialize Mise
+export PATH="$HOME/.local/bin:$PATH"
 eval "$(mise activate zsh)"
 
 # Load Native Completions
@@ -64,6 +65,7 @@ Invoke-Expression (&zoxide init powershell | Out-String)
 Invoke-Expression (&starship init powershell | Out-String)
 
 # Initialize Mise
+$env:PATH = "$HOME\.local\bin;" + $env:PATH
 Invoke-Expression (& mise activate powershell | Out-String)
 
 # Load Native Completions (Guarded)
@@ -99,9 +101,9 @@ if status is-interactive
     # Core Toolchain
     zoxide init fish | source
     starship init fish | source
-    zellij setup --generate-auto-start fish | source
 
     # Initialize Mise
+    fish_add_path $HOME/.local/bin
     mise activate fish | source
 
     # Load Native Completions
@@ -125,6 +127,7 @@ source ~/.config/nushell/zoxide.nu
 use ~/.config/nushell/starship.nu
 
 # Initialize Mise
+$env.PATH = ($env.PATH | split row (char esep) | prepend '~/.local/bin' | uniq)
 source ~/.config/nushell/mise.nu
 
 # Carapace (Strictly for interactive/human user sessions)
@@ -146,6 +149,7 @@ eval (zoxide init elvish | slurp)
 eval (starship init elvish | slurp)
 
 # Initialize Mise
+set paths = [ ~/.local/bin $@paths ]
 eval (mise activate elvish | slurp)
 
 # Carapace (Strictly for interactive/human user sessions)
@@ -164,6 +168,7 @@ execx($(zoxide init xonsh), 'exec', __xonsh__.env, __xonsh__.ctx)
 execx($(starship init xonsh), 'exec', __xonsh__.env, __xonsh__.ctx)
 
 # Initialize Mise
+__xonsh__.env['PATH'].insert(0, f"{__xonsh__.env.get('HOME')}/.local/bin")
 execx($(mise activate xonsh), 'exec', __xonsh__.env, __xonsh__.ctx)
 
 # Carapace (Strictly for interactive/human user sessions)

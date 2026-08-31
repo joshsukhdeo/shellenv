@@ -3,6 +3,7 @@ eval (zoxide init elvish | slurp)
 eval (starship init elvish | slurp)
 
 # Initialize Mise
+set paths = [ ~/.local/bin $@paths ]
 eval (mise activate elvish | slurp)
 
 # Carapace (Strictly for interactive/human user sessions)

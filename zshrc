@@ -1,9 +1,9 @@
 # Core Toolchain
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
-eval "$(zellij setup --generate-auto-start zsh)"
 
 # Initialize Mise
+export PATH="$HOME/.local/bin:$PATH"
 eval "$(mise activate zsh)"
 
 # Load Native Completions

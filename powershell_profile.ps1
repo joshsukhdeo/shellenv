@@ -1,19 +1,21 @@
 # Core Toolchain
-Invoke-Expression (&zoxide init powershell | Out-String)
-Invoke-Expression (&starship init powershell | Out-String)
+#Invoke-Expression (&zoxide init powershell | Out-String)
+#Invoke-Expression (&starship init powershell | Out-String)
 
 # Initialize Mise
+$env:PATH = "$HOME\.local\bin;" + $env:PATH
 Invoke-Expression (& mise activate powershell | Out-String)
 
 # Load Native Completions (Guarded)
 if (Get-Command podman -ErrorAction SilentlyContinue) {
     podman completion powershell 2>$null | Out-String | Invoke-Expression
+Invoke-Expression (&starship init powershell | Out-String)
 }
 if (Get-Command mise -ErrorAction SilentlyContinue) {
     mise completion powershell 2>$null | Out-String | Invoke-Expression
 }
 if (Get-Command opencode -ErrorAction SilentlyContinue) {
-    opencode completion powershell 2>$null | Out-String | Invoke-Expression
+    #opencode completion powershell 2>$null | Out-String | Invoke-Expression
 }
 if (Get-Command codex -ErrorAction SilentlyContinue) {
     codex completion powershell 2>$null | Out-String | Invoke-Expression

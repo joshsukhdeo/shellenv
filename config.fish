@@ -2,9 +2,9 @@ if status is-interactive
     # Core Toolchain
     zoxide init fish | source
     starship init fish | source
-    zellij setup --generate-auto-start fish | source
 
     # Initialize Mise
+    fish_add_path $HOME/.local/bin
     mise activate fish | source
 
     # Load Native Completions

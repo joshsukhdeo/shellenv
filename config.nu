@@ -3,6 +3,7 @@ source ~/.config/nushell/zoxide.nu
 use ~/.config/nushell/starship.nu
 
 # Initialize Mise
+$env.PATH = ($env.PATH | split row (char esep) | prepend '~/.local/bin' | uniq)
 source ~/.config/nushell/mise.nu
 
 # Carapace (Strictly for interactive/human user sessions)

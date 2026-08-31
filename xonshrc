@@ -3,6 +3,7 @@ execx($(zoxide init xonsh), 'exec', __xonsh__.env, __xonsh__.ctx)
 execx($(starship init xonsh), 'exec', __xonsh__.env, __xonsh__.ctx)
 
 # Initialize Mise
+__xonsh__.env['PATH'].insert(0, f"{__xonsh__.env.get('HOME')}/.local/bin")
 execx($(mise activate xonsh), 'exec', __xonsh__.env, __xonsh__.ctx)
 
 # Carapace (Strictly for interactive/human user sessions)
